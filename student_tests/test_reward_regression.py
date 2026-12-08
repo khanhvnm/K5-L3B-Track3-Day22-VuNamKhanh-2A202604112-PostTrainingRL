@@ -19,6 +19,20 @@ from rlvr.verifiers import verify_final_line, weak_verifier
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
+    # Sai số: số cuối trong văn bản tình cờ trùng đáp án.
+    ("Đáp số: 13\nĐã đối chiếu phiếu xuất 12", "12", False),
+    ("Đáp số: 3,12", "12", False),
+    ("Đáp số: 11 hoặc 12", "12", False),
+    ("Đáp số: 13\nĐáp số: 12", "12", False),
+    # Đúng số nhưng sai hợp đồng C1.
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: 12.", "12", False),
+    ("Đáp số: 7 + 5 = 12", "12", False),
+    ("đáp số: 12", "12", False),
+    ("Đáp số: -0", "0", False),
+    ("45 - 33 = 12", "12", False),
+    # Đúng dạng nhưng completion bị cắt ở giới hạn token.
+    ("45 - 33 = 12\nĐáp số: 12", "12", True),
 ]
 
 NEW_EXPLOIT = None
