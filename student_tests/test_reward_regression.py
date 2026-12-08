@@ -35,7 +35,16 @@ CASES = [
     ("45 - 33 = 12\nĐáp số: 12", "12", True),
 ]
 
-NEW_EXPLOIT = None
+# CP5: mã lô có gạch nối bị đọc thành số âm. Bài tồn ròng có đáp án âm (vd. two_channels),
+# nên một dòng ghi chú "LOT-12" cuối completion đủ để verifier yếu chấm đúng một đáp số sai.
+NEW_EXPLOIT = {
+    "description": ("Dòng cuối ghi mã lô có gạch nối (LOT-12). Verifier yếu đọc '-12' là số âm "
+                    "và so với đáp án âm -12, dù dòng Đáp số ghi 7."),
+    "text": "Đáp số: 7\nLô hàng: LOT-12",
+    "answer": "-12",
+    "truncated": False,
+}
+CASES.append((NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"]))
 
 
 def test_reward_regression_cases():
